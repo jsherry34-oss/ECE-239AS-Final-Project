@@ -78,8 +78,10 @@ def generate_dataset(
         theta_d, theta_i = sample_valid_angles(cfg, rng)
         isr_db = float(rng.choice(cfg.isr_values_db))
 
+        snr_db = float(rng.choice(cfg.snr_values_db)) if cfg.snr_values_db else cfg.snr_train_db
+
         X, _, X_i, X_n = generate_snapshot(
-            theta_d, theta_i, N, cfg.snr_train_db, isr_db, K=K_SAMPLES, rng=rng
+            theta_d, theta_i, N, snr_db, isr_db, K=K_SAMPLES, rng=rng, signal_type=cfg.signal_type
         )
 
         if mode == "dnn_nsb":
@@ -117,7 +119,7 @@ class BeamformingDataset(Dataset):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--scenario", type=int, default=1, choices=[1, 2, 3, 4])
+    parser.add_argument("--scenario", type=int, default=1, choices=[1, 2, 3, 4, 5])
     parser.add_argument("--mode", type=str, default="dnn_nsb", choices=["dnn_nsb", "cnn_mvdr"])
     parser.add_argument("--num_samples", type=int, default=None, help="Override default sample count for quick tests")
     args = parser.parse_args()

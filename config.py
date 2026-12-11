@@ -14,18 +14,20 @@ class ScenarioConfig:
     fixed_interferers: List[float]  # any fixed interference DOAs
     isr_values_db: List[float]      # training ISR values in dB
     snr_train_db: float = 5.0       # training SNR in dB
+    snr_values_db: Optional[List[float]] = None
     num_layers: int = 3
     hidden_nodes: int = 256
     num_samples: int = 1_000_000
     batch_size: int = 1024
     epochs: int = 50
+    signal_type: str = "lfm"
 
 
 # global radar signal params
 FS = 4e6            # 4 MHz sampling frequency
 RX_INTERVAL = 50e-6 # 50 us reception interval
 K_SAMPLES = 200     # FS * RX_INTERVAL = 200 samples
-D_LAMBDA = 0.5      # Element spacing d = lambda / 2
+D_LAMBDA = 0.5      # element spacing d = lambda / 2
 
 # training optimizer defaults
 INIT_LR = 1e-3
@@ -47,7 +49,7 @@ SCENARIOS = {
     2: ScenarioConfig(
         name="Scenario 2 (N=8, Q=2, both variable)",
         N=8, Q=2,
-        theta_d_range=(-40, 40), theta_d_step=5,
+        theta_d_range=(-40, 40), theta_d_step=5, 
         theta_i_range=(-40, 40), theta_i_step=5,
         fixed_interferers=[],
         isr_values_db=[5.0, 10.0, 15.0, 20.0],
@@ -73,5 +75,17 @@ SCENARIOS = {
         isr_values_db=[5.0, 10.0, 15.0, 20.0],
         num_layers=5, hidden_nodes=1024,
         num_samples=1_000_000, batch_size=1024, epochs=50,
+    ),
+    5: ScenarioConfig(
+        name="Scenario 5 (QPSK, N=8, Q=2)",
+        N=8, Q=2,
+        theta_d_range=(-40, 40), theta_d_step=5,
+        theta_i_range=(-40, 40), theta_i_step=5,
+        fixed_interferers=[],
+        isr_values_db=[5.0, 10.0, 15.0, 20.0],
+        snr_values_db=[-10.0, -6.0, -2.0, 2.0, 6.0],
+        num_layers=5, hidden_nodes=1024,
+        num_samples=2_000_000, batch_size=1024, epochs=50,
+        signal_type="qpsk",
     ),
 }

@@ -95,7 +95,7 @@ def train_model(scenario_id: int, mode: str = "dnn_nsb", data_dir: str = "data",
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--scenario", type=int, default=1, choices=[1, 2, 3, 4])
+    parser.add_argument("--scenario", type=int, default=1, choices=[1, 2, 3, 4, 5])
     parser.add_argument("--mode", type=str, default="dnn_nsb", choices=["dnn_nsb", "cnn_mvdr"])
     args = parser.parse_args()
     train_model(args.scenario, mode=args.mode)
